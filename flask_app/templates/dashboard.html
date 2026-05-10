@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="topbar">
+
+    <div>
+        <h1>Dashboard Hospitalier</h1>
+        <p>Surveillance temps réel des services</p>
+    </div>
+
+    <div class="admin-box">
+         Admin
+    </div>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Patients</h3>
+        <p>{{ stats.patients }}</p>
+    </div>
+
+    <div class="card urgence-card">
+        <h3>Patients Critiques</h3>
+        <p>{{ stats.critiques }}</p>
+
+        {% if stats.critiques > 10 %}
+        <div class="alert-box">
+             Cas critiques élevés
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>En Attente</h3>
+        <p>{{ stats.waiting }}</p>
+    </div>
+
+    <div class="card">
+        <h3>En Traitement</h3>
+        <p>{{ stats.treatment }}</p>
+    </div>
+
+</div>
+<h2>Services</h2>
+
+<div class="bars">
+
+    {% for service in services %}
+
+    <div class="bar-container">
+
+        <p>{{ service.nom }}</p>
+
+        <div class="bar"></div>
+
+        <span>{{ service.valeur }}</span>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<h2>Patients récents</h2>
+
+<table class="patients-table">
+
+    <tr>
+        <th>Nom</th>
+        <th>Âge</th>
+        <th>Service</th>
+        <th>État</th>
+    </tr>
+
+    <tr>
+        <td>Amadou Diallo</td>
+        <td>45</td>
+        <td>Urgences</td>
+        <td>
+            <span class="status urgent">
+                Critique
+            </span>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Fatou Ndiaye</td>
+        <td>29</td>
+        <td>Cardiologie</td>
+        <td>
+            <span class="status stable">
+                Stable
+            </span>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Moussa Fall</td>
+        <td>60</td>
+        <td>Radiologie</td>
+        <td>
+            <span class="status attente">
+                Observation
+            </span>
+        </td>
+    </tr>
+
+</table>
+
+<h2>Statistiques des Services</h2>
+
+<div class="chart-box">
+    <canvas id="hospitalChart"></canvas>
+</div>
+
+<h2>Évolution des Urgences</h2>
+
+<div class="chart-box">
+    <canvas id="lineChart"></canvas>
+</div>
+
+<script>
+
+const ctx = document.getElementById('hospitalChart');
+
+const hospitalChart = new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Cardiologie',
+            'Urgences Générales',
+            'Pédiatrie',
+            'Neurologie',
+            'Traumatologie'
+        ],
+
+        datasets: [{
+
+            label: 'Patients par service',
+
+            data: [0, 0, 0, 0, 0],
+
+            borderWidth: 1
+
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+});
+
+
+
+socket.on("hospital_data", (data) => {
+
+    console.log("LIVE :", data);
+
+    const labels = [];
+    const values = [];
+
+    data.services.forEach(item => {
+
+        labels.push(item.service);
+
+        values.push(item.total);
+
+    });
+
+    hospitalChart.data.labels = labels;
+
+    hospitalChart.data.datasets[0].data = values;
+
+    hospitalChart.update();
+
+
+    // ── Alertes temps réel ─────────────────────
+
+    if (data.alert) {
+
+        alert(
+            " ALERTE : " +
+            data.alert.service +
+            " saturation détectée !"
+        );
+
+    }
+
+});
+
+    hospitalChart.data.labels = labels;
+
+    hospitalChart.data.datasets[0].data = values;
+
+    hospitalChart.update();
+
+});
+
+
+
+const lineCtx = document.getElementById('lineChart');
+
+new Chart(lineCtx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: ['08h', '10h', '12h', '14h', '16h', '18h'],
+
+        datasets: [{
+
+            label: 'Urgences par heure',
+
+            data: [12, 19, 8, 15, 25, 18],
+
+            tension: 0.4
+
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+});
+
+</script>
+
+{% endblock %}

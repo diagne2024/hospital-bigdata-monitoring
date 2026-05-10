@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Centre d’Alertes Hospitalières</h1>
+
+<table class="patients-table">
+
+    <tr>
+        <th>Service</th>
+        <th>Patients</th>
+        <th>Moyenne</th>
+        <th>Ratio</th>
+        <th>Début</th>
+        <th>Fin</th>
+        <th>Alerte</th>
+    </tr>
+
+    {% for alert in alerts %}
+
+    <tr>
+
+        <td>
+            {{ alert.service }}
+        </td>
+
+        <td>
+            {{ alert.current_count }}
+        </td>
+
+        <td>
+            {{ alert.baseline_avg }}
+        </td>
+
+        <td>
+            x{{ "%.2f"|format(alert.ratio) }}
+        </td>
+
+        <td>
+            {{ alert.window_start }}
+        </td>
+
+        <td>
+            {{ alert.window_end }}
+        </td>
+
+        <td>
+
+            {% if alert.ratio >= 2 %}
+
+                <span class="status urgent">
+                     Critique
+                </span>
+
+            {% else %}
+
+                <span class="status attente">
+                     Surveillance
+                </span>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

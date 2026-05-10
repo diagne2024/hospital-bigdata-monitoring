@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Patients Temps Réel</h1>
+
+<table class="patients-table">
+
+    <tr>
+        <th>ID Patient</th>
+        <th>Service</th>
+        <th>Gravité</th>
+        <th>Âge</th>
+        <th>Attente</th>
+        <th>Statut</th>
+        <th>Date</th>
+    </tr>
+
+    {% for patient in patients %}
+
+    <tr>
+
+        <td>
+            {{ patient.patient_id[:8] }}
+        </td>
+
+        <td>
+            {{ patient.service }}
+        </td>
+
+        <td>
+
+            {% if patient.severity >= 4 %}
+
+                <span class="status urgent">
+                    Critique {{ patient.severity }}
+                </span>
+
+            {% else %}
+
+                <span class="status stable">
+                    Niveau {{ patient.severity }}
+                </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+            {{ patient.age }} ans
+        </td>
+
+        <td>
+            {{ patient.wait_time_min }} min
+        </td>
+
+        <td>
+
+            {% if patient.status == "waiting" %}
+
+                <span class="status attente">
+                    En attente
+                </span>
+
+            {% else %}
+
+                <span class="status stable">
+                    En traitement
+                </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+            {{ patient.timestamp }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

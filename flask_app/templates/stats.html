@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Statistiques Hospitalières</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Temps Attente Moyen</h3>
+        <p>{{ avg_wait }} min</p>
+    </div>
+
+    <div class="card">
+        <h3>Gravité Moyenne</h3>
+        <p>{{ avg_severity }}</p>
+    </div>
+
+</div>
+
+<h2>Top Services</h2>
+
+<table class="patients-table">
+
+    <tr>
+        <th>Service</th>
+        <th>Total Patients</th>
+    </tr>
+
+    {% for service in top_services %}
+
+    <tr>
+
+        <td>
+            {{ service.service }}
+        </td>
+
+        <td>
+            {{ service.total }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

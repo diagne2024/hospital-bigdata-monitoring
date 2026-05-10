@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<head>
+    <meta http-equiv="refresh" content="5">
+    <meta charset="UTF-8">
+    <title>Hospital Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+
+const socket = io();
+
+socket.on("connect", () => {
+    console.log("WebSocket connecté !");
+});
+
+socket.on("hospital_data", (data) => {
+
+    console.log("LIVE :", data);
+
+});
+
+</script>
+<body>
+
+<div class="sidebar">
+
+    <h2> Hôpital</h2>
+
+   <a href="/dashboard"
+   class="{% if request.path == '/dashboard' %}active-link{% endif %}">
+   Dashboard
+</a>
+
+<a href="/patients"
+   class="{% if request.path == '/patients' %}active-link{% endif %}">
+   Patients
+</a>
+
+<a href="/alertes"
+   class="{% if request.path == '/alertes' %}active-link{% endif %}">
+   Alertes
+</a>
+
+<a href="/stats"
+   class="{% if request.path == '/stats' %}active-link{% endif %}">
+   Statistiques
+</a>
+
+<a href="/minio"
+   class="{% if request.path == '/minio' %}active-link{% endif %}">
+   💾 MinIO
+</a>
+
+<a href="/settings"
+   class="{% if request.path == '/settings' %}active-link{% endif %}">
+   Paramètres
+</a>
+
+</div>
+
+<div class="main-content">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+</html>

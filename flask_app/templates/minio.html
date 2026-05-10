@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Stockage Big Data — MinIO</h1>
+
+<p>
+    Archivage des données hospitalières en format Parquet
+</p>
+
+<table class="patients-table">
+
+    <tr>
+        <th>Nom du fichier</th>
+        <th>Type</th>
+        <th>Taille</th>
+    </tr>
+
+    {% for file in files %}
+
+    <tr>
+
+        <td>
+            {{ file.nom }}
+        </td>
+
+        <td>
+            {{ file.type }}
+        </td>
+
+        <td>
+            {{ file.taille }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
